@@ -18,19 +18,15 @@ Any number of observers may be enabled. Exactly one handler may be enabled becau
 
 ## Add the SDK
 
-The SDK is not on Maven Central yet. Until it is, publish it locally from this checkout:
-
-```bash
-./gradlew :sdk:publishToMavenLocal
-```
+The SDK is on Maven Central:
 
 ```kotlin
-repositories { mavenLocal() }
-
 dependencies {
     implementation("io.github.w1b:librewakeword-sdk:0.1.0")
 }
 ```
+
+To try unreleased SDK changes, run `./gradlew :sdk:publishToMavenLocal` in this checkout and add `mavenLocal()` to your app's repositories.
 
 The minimum supported Android version is API 33. The SDK is licensed under [Apache 2.0](../sdk/LICENSE), so using it does not put your app under LibreWakeWord's AGPL.
 

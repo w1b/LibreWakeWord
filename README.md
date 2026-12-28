@@ -56,7 +56,7 @@ i have a lot of things I want to do before this is sort of usable:
 
 so yeah there's a consumer api where apps can become consumers and like get stuff like triggered on DSP trigger (sensitive, many false positives) or after the second layer confirmation, and it has this like super complex mic handoff system so that LWW doesn't have to own the microphone and your app can just use it normally. docs are in [docs/api.md](docs/api.md) and there's a [`sample-consumer`](sample-consumer) app that shows off everything.
 
-Not yet hosted in a public Maven repository.
+the SDK is on [Maven Central](https://central.sonatype.com/artifact/io.github.w1b/librewakeword-sdk).
 
 ## 🥹 License
 
