@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *
  * <p>Android only lets the current voice-interaction service create an
  * {@link AlwaysOnHotwordDetector}; this class exists to be that service. It does nothing until
- * {@link HotwordInstrumentation} arms it, because the detector needs the adopted shell identity.
+ * {@link Arming} arms it, because the detector needs the permissions borrowed from shell.
  */
 public class WakewordVoiceInteractionService extends VoiceInteractionService {
     private static final String TAG = "HotwordVIS";
@@ -48,6 +48,8 @@ public class WakewordVoiceInteractionService extends VoiceInteractionService {
                 task.run();
             }, "wakeword-verifier"));
 
+    /** The system has bound this service and it may use the voice-interaction APIs. */
+    private volatile boolean ready;
     private AlwaysOnHotwordDetector detector;
     private SodaHotwordVerifier.Engine verifier;
     private WakewordLiveInput preparedLiveInput;
@@ -68,14 +70,24 @@ public class WakewordVoiceInteractionService extends VoiceInteractionService {
     }
 
     @Override
+    public void onReady() {
+        super.onReady();
+        Log.i(TAG, "onReady");
+        ready = true;
+        Arming.onVoiceInteractionServiceReady();
+    }
+
+    @Override
     public void onShutdown() {
         Log.i(TAG, "onShutdown");
+        ready = false;
         destroyDetector();
         super.onShutdown();
     }
 
     @Override
     public void onDestroy() {
+        ready = false;
         destroyDetector();
         verificationExecutor.shutdownNow();
         if (current == this) {
@@ -88,31 +100,19 @@ public class WakewordVoiceInteractionService extends VoiceInteractionService {
         return current;
     }
 
+    static boolean isReady() {
+        WakewordVoiceInteractionService service = current;
+        return service != null && service.ready;
+    }
+
     static boolean isArmed() {
         WakewordVoiceInteractionService service = current;
         return service != null && service.armed;
     }
 
-    /**
-     * Creates and starts the detector. Called from the instrumentation thread once the shell
-     * identity is adopted; blocks until recognition has started or failed.
-     */
-    boolean armFromInstrumentation() throws InterruptedException {
-        CountDownLatch done = new CountDownLatch(1);
-        mainHandler.post(() -> {
-            // The system never delivers onReady() to this instance (see HotwordInstrumentation),
-            // and the base class only connects to the system service in onReady().
-            onReady();
-            createDetector("instrumentation");
-            done.countDown();
-        });
-        done.await();
-        return awaitArmed();
-    }
-
-    /** Recreates the detector after {@link #disarmFromInstrumentation()} and a re-enrollment. */
-    boolean rearmFromInstrumentation() throws InterruptedException {
-        mainHandler.post(() -> createDetector("model reloaded"));
+    /** Creates the detector and waits until recognition has started or failed. */
+    boolean arm() throws InterruptedException {
+        mainHandler.post(() -> createDetector("arming"));
         return awaitArmed();
     }
 
@@ -123,7 +123,7 @@ public class WakewordVoiceInteractionService extends VoiceInteractionService {
         return armed;
     }
 
-    void disarmFromInstrumentation() throws InterruptedException {
+    void disarm() throws InterruptedException {
         CountDownLatch done = new CountDownLatch(1);
         mainHandler.post(() -> {
             destroyDetector();

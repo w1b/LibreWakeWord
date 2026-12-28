@@ -13,7 +13,7 @@ data class VoiceActivity(
 
 /**
  * Opens the selected ACTION_VOICE_COMMAND activity. Background activity starts are allowed
- * because the arming instrumentation runs with shell's START_ACTIVITIES_FROM_BACKGROUND.
+ * because arming borrows shell's START_ACTIVITIES_FROM_BACKGROUND.
  */
 class ActivityAction(private val context: Context, private val store: IntegrationStore) {
     fun dispatch() {

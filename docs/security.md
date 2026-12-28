@@ -36,7 +36,9 @@ The receiver should compute HMAC-SHA256 over `timestamp + "." + exact_request_bo
 
 ## Privileged arming
 
-Arming does not require the default-assistant role. Through Shizuku (shell uid), LibreWakeWord selects its own voice-interaction service and launches its own instrumentation. While armed, that instrumentation lets the whole LibreWakeWord uid act with four shell permissions: `MANAGE_VOICE_KEYPHRASES`, `RECORD_AUDIO`, `CAPTURE_AUDIO_HOTWORD` and `START_ACTIVITIES_FROM_BACKGROUND`. It also inherits shell's background activity and foreground-service start privileges. The identity is held while armed because Android checks it across the detector lifecycle. Anyone able to run code inside LibreWakeWord's process while it is armed gets those capabilities.
+Arming does not require the default-assistant role. Through Shizuku (shell uid), LibreWakeWord selects its own voice-interaction service and launches its own instrumentation. That instrumentation lets the whole LibreWakeWord uid act with four shell permissions: `MANAGE_VOICE_KEYPHRASES`, `RECORD_AUDIO`, `CAPTURE_AUDIO_HOTWORD` and `START_ACTIVITIES_FROM_BACKGROUND`. It also inherits shell's background activity and foreground-service start privileges. Android checks the permissions across the detector lifecycle, so LibreWakeWord holds them until its process ends. Stopping the detector does not give them up; force-stopping the app or rebooting does. Anyone able to run code inside LibreWakeWord's process during that time gets those capabilities.
+
+LibreWakeWord uses Shizuku only while starting this session and ends its own shell processes right after. Shizuku, and wireless or USB debugging, can be turned off once the detector is listening.
 
 After each wake word, the enabled handler may start its own activities from the background for 10 seconds. LibreWakeWord lends this with a `BIND_ALLOW_BACKGROUND_ACTIVITY_STARTS` binding to that handler only. Observers never get it, and the handler gains no permission.
 

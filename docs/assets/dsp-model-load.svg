@@ -61,7 +61,7 @@
 
     <rect x="576" y="78" width="240" height="58" rx="8" class="actor-green"/>
     <text x="696" y="103" class="lane-title" text-anchor="middle">HotwordInstrumentation</text>
-    <text x="696" y="122" class="lane-sub" text-anchor="middle">self-targeted app process</text>
+    <text x="696" y="122" class="lane-sub" text-anchor="middle">inside the running app</text>
 
     <rect x="856" y="78" width="250" height="58" rx="8" class="actor-blue"/>
     <text x="981" y="103" class="lane-title" text-anchor="middle">Android system_server</text>
@@ -84,7 +84,7 @@
 
   <!-- 2. ask shell service to arm -->
   <path d="M156 245H418" class="arrow-green"/>
-  <text x="287" y="236" class="mono label" text-anchor="middle">bindUserService(daemon=true)</text>
+  <text x="287" y="236" class="mono label" text-anchor="middle">bindUserService()</text>
 
   <!-- 3. select active VIS -->
   <path d="M426 273H973" class="arrow-green"/>
@@ -92,7 +92,7 @@
 
   <!-- 4. launch instrumentation -->
   <path d="M426 315H688" class="arrow-green"/>
-  <text x="557" y="306" class="mono label" text-anchor="middle">am instrument --no-hidden-api-checks -w</text>
+  <text x="557" y="306" class="mono label" text-anchor="middle">am instrument --no-restart -w</text>
 
   <!-- 5. privileged preparation -->
   <rect x="551" y="337" width="290" height="54" rx="7" class="prep"/>

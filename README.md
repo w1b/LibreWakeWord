@@ -6,7 +6,7 @@
 - 🤯 Supports [microWakeWord](https://github.com/kahrendt/microWakeWord) models
 - 🤫 Includes the original reverse-engineered "Hey Google" pipeline: DSP model, second-stage verifier, and voice match
 - 🫡 Wakes up whatever you want: your assistant (e.g. Dicio), an app, an activity, a webhook, etc.
-- 🤓 Powered by Shizuku
+- 🤓 Powered by Shizuku, but only for a few seconds after each boot
 - 🫠 Currently a POC and alpha, so maybe don't actually use it yet
 
 <br clear="right">
@@ -23,7 +23,7 @@ This avoids having to keep a persistent mic session open and doing the actual de
 
 I originally developed this on a pixel phone with grapheneos, so i was testing with an extracted version of the actual "Hey Google" DSP model (cause I know it works). Thus I also (re)implemented the full "Hey Google" cascade, including the second stage model that classifies if the sensitive DSP model was right, and also voice match (which works-ish). In the future I plan to support a full non-proprietary stack using models like microWakeWord since they conveniently fit what at least my pixel DSP can run (kinda).
 
-It uses Shizuku to do all the hacker impersonation and permission stuff required to pull off the DSP model loading. Shizuku is a helper app that keeps a persistent ADB session open that other apps (like LWW) can use. Of course this isn't a fun security perk (especially since the target demographic for something like this is those running alternative (security focused) Android OSes), but I mean there's no way to do it unprivileged and I know there's at least one person willing to accept the compromise of using Shizuku in order to gain this functionality (me).
+It uses Shizuku to do all the hacker impersonation and permission stuff required to pull off the DSP model loading. Shizuku is a helper app that keeps a persistent ADB session open that other apps (like LWW) can use. LWW only needs it for a few seconds after each reboot (or LWW update), and you can stop Shizuku once it's listening. Of course this isn't a fun security perk (especially since the target demographic for something like this is those running alternative (security focused) Android OSes), but I mean there's no way to do it unprivileged and I know there's at least one person willing to accept the compromise of using Shizuku in order to gain this functionality (me).
 
 also LWW doesn't need to be set as your default assistant, so your actual assistant app can have that, but it does require the voice interaction service setting because that's a required part of the flow. read this slop if you care: [architecture](docs/architecture.md#arming)
 
@@ -33,7 +33,7 @@ The app is currently a POC and will change a lot so I wouldn't integrate it with
 
 - Android 13 or newer.
 - Hardware and a vendor sound-trigger HAL capable of enrolling a DSP keyphrase model.
-- [Shizuku](https://github.com/thedjchi/Shizuku)
+- [Shizuku](https://github.com/thedjchi/Shizuku), running once after each reboot
 - Pixel phone maybe? idk i haven't tried with other stuff
 - your assistant app can't be a voice interaction service itself, since android only allows one and LWW needs it (dicio and most FOSS ones are fine)
 - A DSP keyphrase model and matching phrase, locale, keyphrase ID, vendor UUID, and model version.

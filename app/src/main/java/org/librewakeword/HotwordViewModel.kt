@@ -90,7 +90,7 @@ class HotwordViewModel(application: Application) : AndroidViewModel(application)
     private val permissionListener =
         Shizuku.OnRequestPermissionResultListener { _, grantResult ->
             if (grantResult == PackageManager.PERMISSION_GRANTED) {
-                ShizukuAutoArm.armNow()
+                Arming.armNow()
             }
             refresh()
         }
@@ -210,18 +210,13 @@ class HotwordViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun armNow() {
-        ShizukuAutoArm.armNow()
+        Arming.armNow()
         refresh()
     }
 
     fun stopArming() {
-        val ctx = getApplication<Application>()
-        // Ending the instrumentation also ends this process; the UI is reopened afterwards.
-        WakewordState.setUserStopped(ctx, true)
-        val intent = Intent(HotwordInstrumentation.ACTION_STOP_ARMING)
-            .putExtra(HotwordInstrumentation.EXTRA_REOPEN_UI, true)
-        intent.setPackage(ctx.packageName)
-        ctx.sendBroadcast(intent)
+        Arming.stop()
+        refresh()
     }
 
     fun setConsumerEnabled(component: String, enabled: Boolean) {
@@ -308,7 +303,7 @@ class HotwordViewModel(application: Application) : AndroidViewModel(application)
                     ModelConfig.importModel(context, uri)
                 }
                 _uiState.update { it.copy(importMessage = "Imported ${config.phrase}") }
-                HotwordInstrumentation.reloadArmedModel()
+                Arming.reloadModel()
                 loadModelFields()
                 refresh()
             } catch (t: Throwable) {
@@ -326,7 +321,7 @@ class HotwordViewModel(application: Application) : AndroidViewModel(application)
                     ModelConfig.importMicroWakeWord(context, uris)
                 }
                 _uiState.update { it.copy(importMessage = "Imported ${config.phrase}") }
-                HotwordInstrumentation.reloadArmedModel()
+                Arming.reloadModel()
                 loadModelFields()
                 refresh()
             } catch (t: Throwable) {
@@ -339,7 +334,7 @@ class HotwordViewModel(application: Application) : AndroidViewModel(application)
     fun setActiveModel(id: String) {
         val ctx = getApplication<Application>()
         ModelConfig.setActiveEngine(ctx, ModelConfig.Engine.valueOf(id))
-        HotwordInstrumentation.reloadArmedModel()
+        Arming.reloadModel()
         loadModelFields()
         refresh()
     }

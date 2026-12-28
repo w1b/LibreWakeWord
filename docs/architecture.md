@@ -24,19 +24,28 @@ LibreWakeWord routing coordinator
 
 Only the current voice-interaction service (VIS) may enroll a keyphrase model and create an `AlwaysOnHotwordDetector`. The system checks this by uid against the `voice_interaction_service` secure setting. It does not check the default-assistant role. LibreWakeWord therefore writes that setting itself and leaves the role alone, so any activity-based assistant can stay the default assistant. The cost is that only one VIS can be active at a time, so an assistant that is itself a VIS can't run alongside LibreWakeWord.
 
-The privileged part runs in three hops:
+The privileged part runs once per app process, in practice once per boot:
 
-1. A Shizuku user service, running as the shell uid, writes `voice_interaction_service` and runs `am instrument` on LibreWakeWord's own `HotwordInstrumentation`.
-2. Because shell is the instrumentation source, the instrumentation can adopt shell's `MANAGE_VOICE_KEYPHRASES`, `RECORD_AUDIO`, `CAPTURE_AUDIO_HOTWORD` and `START_ACTIVITIES_FROM_BACKGROUND` for LibreWakeWord's uid. The last one isn't needed for detection; it lets LibreWakeWord lend a woken handler activity starts (see below). It enrolls the model, binds the VIS itself, and creates the detector.
-3. It holds that identity until the user stops arming, because the sound-trigger middleware rechecks the permissions for as long as recognition runs.
+1. A Shizuku user service, running as the shell uid, writes `voice_interaction_service`. The system then binds LibreWakeWord's VIS in the running app process.
+2. The user service runs `am instrument --no-restart` on LibreWakeWord's own `HotwordInstrumentation`, which starts inside that same process. Because shell is the instrumentation source, it can adopt shell's `MANAGE_VOICE_KEYPHRASES`, `RECORD_AUDIO`, `CAPTURE_AUDIO_HOTWORD` and `START_ACTIVITIES_FROM_BACKGROUND` for LibreWakeWord's uid. The last one isn't needed for detection; it lets LibreWakeWord lend a woken handler activity starts (see below).
+3. LibreWakeWord ends the user service, and `am instrument` with it, then enrolls the model and creates the detector (`Arming`).
 
-`am instrument` force-stops the package first. That kills the system's own binding to the VIS, and VoiceInteractionManagerService does not rebind it. That is why the instrumentation binds the service and calls `onReady()` itself.
+Shizuku isn't needed after that and can be stopped. system_server keeps the adopted permissions until the instrumentation finishes or the instrumented process dies; it doesn't watch the shell process that started it. LibreWakeWord never finishes the instrumentation, so stopping, re-arming and switching models all work without Shizuku.
 
-The instrumentation is also what lets LibreWakeWord start activities and consumer microphone foreground services from the background. A process instrumented by shell inherits shell's background-start privileges. The VIS role contributes nothing here, since the system's binding is gone.
+A new session is needed when:
+
+- the app process dies: a reboot, an app update, a force stop or a crash;
+- the default assistant changes, because the system then rewrites `voice_interaction_service`.
+
+LibreWakeWord starts one as soon as Shizuku is running, unless the user stopped arming. No one-time grant can replace this: `CAPTURE_AUDIO_HOTWORD` can only be granted through a role, and the only role that includes it is reserved for system apps.
+
+`--no-restart` leaves the app and its UI running, but it can't lift Android's hidden-API restrictions from outside like a normal `am instrument` can. LibreWakeWord lifts them for itself at startup with [AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass).
+
+The instrumentation is also what lets LibreWakeWord start activities and consumer microphone foreground services from the background. A process instrumented by shell inherits shell's background-start privileges.
 
 Calling the sound-trigger middleware directly would avoid the VIS entirely. It isn't possible: the HAL's SELinux policy only maps model memory created by `system_server` and a few HALs, never by an app or shell. The VIS path is the only route that gets `system_server` to load a keyphrase model.
 
-Shizuku is not part of audio capture or consumer delivery. Shizuku and the `am instrument` process it hosts must stay alive while armed. After a reboot, LibreWakeWord re-arms as soon as Shizuku is running again.
+Shizuku is not part of audio capture or consumer delivery.
 
 ## Verification
 

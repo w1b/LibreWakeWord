@@ -1,6 +1,6 @@
 package org.librewakeword;
 
 interface IHotwordUserService {
-    void launchInstrumentation(boolean openUi) = 1;
+    oneway void startSession(boolean adoptPermissions, boolean selectService) = 1;
     void destroy() = 16777114;
 }

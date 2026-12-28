@@ -132,13 +132,8 @@ private fun StatusCard(
                     Button(onClick = onOpenSettings) { Text("Import a model") }
                 UiStatus.READY_TO_ARM -> Button(onClick = onArm) { Text("Arm") }
                 UiStatus.ARMING -> CircularProgressIndicator(modifier = Modifier.size(28.dp))
-                UiStatus.LISTENING -> {
+                UiStatus.LISTENING ->
                     OutlinedButton(onClick = onStop) { Text("Stop") }
-                    Text(
-                        text = "Stopping also closes LibreWakeWord.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
                 UiStatus.STOPPED ->
                     Button(onClick = onArm) { Text("Arm") }
                 UiStatus.ERROR ->

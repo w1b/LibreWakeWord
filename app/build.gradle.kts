@@ -52,6 +52,7 @@ dependencies {
 
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
+    implementation(libs.hiddenapibypass)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
