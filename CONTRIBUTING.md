@@ -32,6 +32,18 @@ The consumer protocol is explicitly versioned. Before the first public release i
 
 Callbacks must stay off the detector thread. Audio remains bounded; an API change must not turn LibreWakeWord into an ongoing microphone streaming service.
 
+## Publish the SDK
+
+Maintainers only. Published versions are public right away and can't be changed or removed. Bump the version in `sdk/build.gradle.kts` and `docs/api.md`, run the checks above, commit and push, then:
+
+```bash
+./gradlew :sdk:publishAndReleaseToMavenCentral \
+  -Psigning.gnupg.keyName=87EC768F917896BF442E5A80CF51981BEF0D6A14
+gpgconf --reload gpg-agent
+```
+
+gpg asks for the key's passphrase, which is the maintainer's approval to publish. The second command makes gpg forget it, so the next release asks again. The Maven Central token goes in `~/.gradle/gradle.properties`, never in this repository.
+
 ## Device reports
 
 Include the device, OS build, API level, sound-trigger model metadata, and relevant filtered logs. Do not attach vendor models, speaker models, firmware binaries, or recordings without clear rights to redistribute them.

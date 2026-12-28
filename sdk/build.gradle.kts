@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.maven.publish)
+    signing
 }
 
 android {
@@ -33,6 +34,13 @@ dependencies {
     testImplementation(libs.junit4)
 }
 
+// The AIDL compiler writes its command line, including local paths, into the Java it generates.
+tasks.withType<Jar>().configureEach {
+    filesMatching("**/*.java") {
+        filter { line -> line.takeUnless { it.startsWith(" * Using: ") } }
+    }
+}
+
 mavenPublishing {
     configure(AndroidSingleVariantLibrary(
         javadocJar = JavadocJar.Empty(),
@@ -40,8 +48,13 @@ mavenPublishing {
         variant = "release",
     ))
     publishToMavenCentral()
-    // Maven Central requires signatures; local publishing works without a key.
-    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+    // Maven Central requires signatures; local publishing works without a key. A key comes either
+    // from gpg, which asks for its passphrase itself, or from signingInMemoryKey, e.g. on CI.
+    val gpgKey = providers.gradleProperty("signing.gnupg.keyName")
+    if (gpgKey.isPresent) {
+        signing.useGpgCmd()
+    }
+    if (gpgKey.isPresent || providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
     coordinates("io.github.w1b", "librewakeword-sdk", "0.1.0")
