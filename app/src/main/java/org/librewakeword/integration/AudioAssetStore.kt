@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioFormat
 import android.net.Uri
-import org.librewakeword.client.WakewordAudio
+import org.librewakeword.sdk.WakewordAudio
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException

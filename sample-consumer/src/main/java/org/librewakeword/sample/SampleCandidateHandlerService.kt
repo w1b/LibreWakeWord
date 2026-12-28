@@ -1,6 +1,6 @@
 package org.librewakeword.sample
 
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordEvent
 
 /** Demonstrates taking microphone ownership immediately at the raw DSP boundary. */
 class SampleCandidateHandlerService : SampleAssistantService() {

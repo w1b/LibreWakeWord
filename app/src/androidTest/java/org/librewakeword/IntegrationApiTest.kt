@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.librewakeword.integration.AudioAssetStore
 import org.librewakeword.integration.IntegrationStore
 import org.librewakeword.integration.EventJournal
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordEvent
 
 @RunWith(AndroidJUnit4::class)
 class IntegrationApiTest {

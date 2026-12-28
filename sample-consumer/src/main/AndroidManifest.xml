@@ -106,7 +106,7 @@
         </service>
 
         <service
-            android:name="org.librewakeword.client.MicrophoneHandoffService"
+            android:name="org.librewakeword.sdk.MicrophoneHandoffService"
             android:exported="true"
             android:foregroundServiceType="microphone"
             android:permission="org.librewakeword.permission.BIND_CONSUMER"

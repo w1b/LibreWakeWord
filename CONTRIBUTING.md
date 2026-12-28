@@ -6,7 +6,7 @@ Use JDK 17 and Android SDK 37. Keep models, firmware extracts, device logs, and 
 
 ```bash
 ./gradlew \
-  :client:assembleRelease \
+  :sdk:assembleRelease \
   :app:assembleDebug \
   :sample-consumer:assembleDebug \
   :app:lintDebug
@@ -24,7 +24,7 @@ Connected tests may install the reference consumer, clear app data, and leave th
 
 The consumer protocol is explicitly versioned. Before the first public release it may change without compatibility shims; afterward, preserve old AIDL field ordering and make additive changes under a new negotiated API version. Every API change should update:
 
-- `client` parcelables, AIDL, and KDoc;
+- `sdk` parcelables, AIDL, and KDoc;
 - manifest metadata documentation;
 - `sample-consumer`;
 - connected delivery tests; and

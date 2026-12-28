@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "librewakeword"
-include(":app", ":client", ":sample-consumer", ":stubs")
+include(":app", ":sdk", ":sample-consumer", ":stubs")

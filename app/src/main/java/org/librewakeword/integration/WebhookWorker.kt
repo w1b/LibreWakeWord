@@ -12,7 +12,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordEvent
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI

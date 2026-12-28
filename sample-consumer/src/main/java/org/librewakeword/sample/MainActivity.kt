@@ -49,8 +49,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import org.librewakeword.client.RequestWakewordAccess
-import org.librewakeword.client.WakewordAvailability
+import org.librewakeword.sdk.RequestWakewordAccess
+import org.librewakeword.sdk.WakewordAvailability
 import java.text.DateFormat
 import java.util.Date
 import java.util.UUID

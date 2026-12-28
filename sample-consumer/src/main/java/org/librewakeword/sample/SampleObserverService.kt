@@ -1,7 +1,7 @@
 package org.librewakeword.sample
 
-import org.librewakeword.client.WakewordConsumerService
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordConsumerService
+import org.librewakeword.sdk.WakewordEvent
 import java.io.FileOutputStream
 import java.io.IOException
 import java.util.concurrent.LinkedBlockingQueue

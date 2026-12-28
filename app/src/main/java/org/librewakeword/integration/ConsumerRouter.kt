@@ -10,11 +10,11 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import org.librewakeword.client.IWakewordConsumer
-import org.librewakeword.client.IWakewordDeliveryCallback
-import org.librewakeword.client.WakewordAvailability
-import org.librewakeword.client.WakewordContract
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.IWakewordConsumer
+import org.librewakeword.sdk.IWakewordDeliveryCallback
+import org.librewakeword.sdk.WakewordAvailability
+import org.librewakeword.sdk.WakewordContract
+import org.librewakeword.sdk.WakewordEvent
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 

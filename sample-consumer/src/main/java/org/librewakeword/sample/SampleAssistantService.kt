@@ -2,11 +2,11 @@ package org.librewakeword.sample
 
 import android.content.Intent
 import android.os.SystemClock
-import org.librewakeword.client.MicrophoneHandoff
-import org.librewakeword.client.WakewordAudioCapture
-import org.librewakeword.client.WakewordAvailability
-import org.librewakeword.client.WakewordConsumerService
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.MicrophoneHandoff
+import org.librewakeword.sdk.WakewordAudioCapture
+import org.librewakeword.sdk.WakewordAvailability
+import org.librewakeword.sdk.WakewordConsumerService
+import org.librewakeword.sdk.WakewordEvent
 import java.util.LinkedHashMap
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor

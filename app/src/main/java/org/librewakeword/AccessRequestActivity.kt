@@ -4,7 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ComponentName
 import android.os.Bundle
-import org.librewakeword.client.RequestWakewordAccess
+import org.librewakeword.sdk.RequestWakewordAccess
 
 /** User-owned approval boundary for third-party consumer integrations. */
 class AccessRequestActivity : Activity() {

@@ -48,7 +48,7 @@ android {
 
 dependencies {
     compileOnly(project(":stubs"))
-    implementation(project(":client"))
+    implementation(project(":sdk"))
 
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)

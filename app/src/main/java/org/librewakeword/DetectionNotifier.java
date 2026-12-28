@@ -8,7 +8,7 @@ import android.content.Intent;
 import android.text.format.DateFormat;
 import android.util.Log;
 
-import org.librewakeword.client.WakewordEvent;
+import org.librewakeword.sdk.WakewordEvent;
 
 import java.util.concurrent.atomic.AtomicInteger;
 

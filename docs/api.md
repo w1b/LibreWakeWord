@@ -1,6 +1,6 @@
 # Android consumer API
 
-LibreWakeWord API v1 is a declaration-driven Android service API. An app declares the events and resources it needs, the user approves that exact declaration, and LibreWakeWord delivers immutable events through the client SDK. The app remains responsible for its own work and, for handlers, its own microphone capture.
+LibreWakeWord API v1 is a declaration-driven Android service API. An app declares the events and resources it needs, the user approves that exact declaration, and LibreWakeWord delivers immutable events through the SDK. The app remains responsible for its own work and, for handlers, its own microphone capture.
 
 ## Choose an integration
 
@@ -16,23 +16,23 @@ LibreWakeWord API v1 is a declaration-driven Android service API. An app declare
 
 Any number of observers may be enabled. Exactly one handler may be enabled because a handler takes microphone ownership away from LibreWakeWord's detection path.
 
-## Add the client library
+## Add the SDK
 
-Until the artifact is hosted publicly, publish it from this checkout:
+The SDK is not on Maven Central yet. Until it is, publish it locally from this checkout:
 
 ```bash
-./gradlew :client:publishReleasePublicationToMavenLocal
+./gradlew :sdk:publishToMavenLocal
 ```
 
 ```kotlin
 repositories { mavenLocal() }
 
 dependencies {
-    implementation("org.librewakeword:client:0.1.0")
+    implementation("io.github.w1b:librewakeword-sdk:0.1.0")
 }
 ```
 
-The minimum supported Android version is API 33.
+The minimum supported Android version is API 33. The SDK is licensed under [Apache 2.0](../sdk/LICENSE), so using it does not put your app under LibreWakeWord's AGPL.
 
 ## Run the reference consumer
 
@@ -110,7 +110,7 @@ A handler uses the same control service declaration with `ROLE=handler`. It also
     </service>
 
     <service
-        android:name="org.librewakeword.client.MicrophoneHandoffService"
+        android:name="org.librewakeword.sdk.MicrophoneHandoffService"
         android:exported="true"
         android:foregroundServiceType="microphone"
         android:permission="org.librewakeword.permission.BIND_CONSUMER"

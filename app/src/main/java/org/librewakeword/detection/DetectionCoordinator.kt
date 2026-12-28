@@ -5,13 +5,13 @@ import android.util.Log
 import org.librewakeword.DetectionNotifier
 import org.librewakeword.ModelConfig
 import org.librewakeword.WakewordVoiceInteractionService
-import org.librewakeword.client.WakewordEvent
 import org.librewakeword.integration.ActivityAction
 import org.librewakeword.integration.AudioAssetStore
 import org.librewakeword.integration.ConsumerRouter
 import org.librewakeword.integration.EventJournal
 import org.librewakeword.integration.IntegrationStore
 import org.librewakeword.integration.WebhookWorker
+import org.librewakeword.sdk.WakewordEvent
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit

@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordEvent
 
 class WebhookWorkerTest {
     @Test

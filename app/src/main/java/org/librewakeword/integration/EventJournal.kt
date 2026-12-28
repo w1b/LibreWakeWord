@@ -5,8 +5,8 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.net.toUri
-import org.librewakeword.client.WakewordAudio
-import org.librewakeword.client.WakewordEvent
+import org.librewakeword.sdk.WakewordAudio
+import org.librewakeword.sdk.WakewordEvent
 
 /** Durable queue of observer deliveries that have not been acknowledged yet. */
 class EventJournal(context: Context) : SQLiteOpenHelper(context, NAME, null, VERSION) {

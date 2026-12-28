@@ -7,7 +7,7 @@ import android.content.pm.PackageManager
 import android.util.Log
 import androidx.core.content.edit
 import java.security.MessageDigest
-import org.librewakeword.client.WakewordContract
+import org.librewakeword.sdk.WakewordContract
 
 data class ConsumerIntegration(
     val component: ComponentName,

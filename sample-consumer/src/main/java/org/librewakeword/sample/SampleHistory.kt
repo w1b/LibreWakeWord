@@ -5,7 +5,7 @@ import android.content.Intent
 import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
-import org.librewakeword.client.WakewordAvailability
+import org.librewakeword.sdk.WakewordAvailability
 import java.io.File
 import java.util.UUID
 

@@ -60,7 +60,7 @@ Not yet hosted in a public Maven repository.
 
 ## 🥹 License
 
-LibreWakeWord is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+LibreWakeWord is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE), except the SDK in [`sdk`](sdk), which is [Apache 2.0](sdk/LICENSE) so any app can use it.
 
 The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/). Android is a trademark of Google LLC.
 
